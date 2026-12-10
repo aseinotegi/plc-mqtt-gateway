@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from plc_gateway.config import ConfigError, load_config, parse_config
+from plc_gateway.configuracion.config import ConfigError, load_config, parse_config
 
-EXAMPLE = Path(__file__).resolve().parents[1] / "config" / "example.yaml"
+EXAMPLE = Path(__file__).resolve().parents[2] / "config" / "example.yaml"
 
 
 def minimal(**overrides):

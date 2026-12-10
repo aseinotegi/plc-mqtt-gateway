@@ -8,7 +8,7 @@ from typing import Any, Protocol
 
 import paho.mqtt.client as mqtt
 
-from .config import MqttConfig
+from ..configuracion import MqttConfig
 
 log = logging.getLogger(__name__)
 

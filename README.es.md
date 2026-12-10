@@ -102,14 +102,13 @@ Al ser mensajes retenidos, un dashboard que se conecta tarde recibe al momento e
 
 ```text
 src/plc_gateway/
-  tags.py        direcciones S7, decodificación y planificación de lecturas
-  config.py      YAML + entorno, validación
-  plc.py         lector Snap7 (solo lectura)
-  change.py      publicación por cambio con banda muerta
-  gateway.py     bucle de lectura, latido, reintentos
-  publisher.py   topics MQTT, Last Will, JSON
-  simulator.py   PLC S7 simulado para demos y tests
-tests/           tests unitarios + integración contra un servidor Snap7 real
+  etiquetas/     tags.py (direcciones S7, decodificación, planificación de lecturas), change.py (publicación por cambio con banda muerta)
+  configuracion/ config.py: YAML + entorno, validación
+  plc/           s7.py: lector Snap7 (solo lectura)
+  pasarela/      gateway.py: bucle de lectura, latido, reintentos
+  publicacion/   mqtt.py: topics MQTT, Last Will, JSON
+  simulador/     s7.py: PLC S7 simulado para demos y tests
+tests/           tests unitarios por dominio + integración contra un servidor Snap7 real
 ```
 
 ## Tests

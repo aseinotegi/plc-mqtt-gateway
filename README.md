@@ -102,14 +102,13 @@ Retained messages mean a dashboard that connects late immediately gets the last 
 
 ```text
 src/plc_gateway/
-  tags.py        S7 address parsing, decoding, read planning
-  config.py      YAML + environment, validation
-  plc.py         Snap7 reader (read-only)
-  change.py      report by exception with deadbands
-  gateway.py     polling loop, heartbeat, backoff
-  publisher.py   MQTT topics, Last Will, JSON payloads
-  simulator.py   simulated S7 PLC for demos and tests
-tests/           unit tests + integration test against a real Snap7 server
+  etiquetas/     tags.py (S7 address parsing, decoding, read planning), change.py (report by exception with deadbands)
+  configuracion/ config.py: YAML + environment, validation
+  plc/           s7.py: Snap7 reader (read-only)
+  pasarela/      gateway.py: polling loop, heartbeat, backoff
+  publicacion/   mqtt.py: MQTT topics, Last Will, JSON payloads
+  simulador/     s7.py: simulated S7 PLC for demos and tests
+tests/           unit tests by domain + integration test against a real Snap7 server
 ```
 
 ## Tests

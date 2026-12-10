@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from .tags import Tag, TagError
+from ..etiquetas import Tag, TagError
 
 
 class ConfigError(ValueError):

@@ -2,7 +2,7 @@ import struct
 
 import pytest
 
-from plc_gateway.tags import Tag, TagError, parse_address, plan_reads
+from plc_gateway.etiquetas.tags import Tag, TagError, parse_address, plan_reads
 
 
 @pytest.mark.parametrize(

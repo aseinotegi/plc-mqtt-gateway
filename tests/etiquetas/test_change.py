@@ -1,5 +1,5 @@
-from plc_gateway.change import ChangeDetector
-from plc_gateway.tags import Tag
+from plc_gateway.etiquetas.change import ChangeDetector
+from plc_gateway.etiquetas.tags import Tag
 
 TAGS = [
     Tag("pressure", 1, 0, "REAL", deadband=0.1),

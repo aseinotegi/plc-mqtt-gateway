@@ -9,10 +9,9 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from .change import ChangeDetector
-from .config import Config
-from .publisher import Publisher
-from .tags import Value
+from ..configuracion import Config
+from ..etiquetas import ChangeDetector, Value
+from ..publicacion import Publisher
 
 log = logging.getLogger(__name__)
 
