@@ -10,6 +10,7 @@ sobre un árbol roto montado en `tmp_path`:
 """
 
 import ast
+import importlib
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1] / "src" / "plc_gateway"
@@ -211,3 +212,52 @@ def test_detecta_dominios_y_ficheros_sueltos_y_deuda_que_sobra(tmp_path):
     fallos = deuda_obsoleta(raiz, adaptadores=set(), deuda={"configuracion/config.py", "plc/s7.py"})
     assert "configuracion/config.py: ya no tiene E/S propia, quítalo de DEUDA" in fallos
     assert "plc/s7.py: ya no existe" in fallos
+
+
+# -- todos los imports, también los perezosos, llegan a algo que existe ------------
+
+
+def imports_que_no_resuelven(raiz: Path) -> list[str]:
+    """Resuelve cada import relativo de cada fichero (también dentro de funciones) y mira que el módulo
+    exista y que cada nombre importado sea un atributo o un submódulo suyo."""
+    fallos = []
+    for fichero in sorted(raiz.rglob("*.py")):
+        partes = fichero.relative_to(raiz.parent).with_suffix("").parts
+        actual = list(partes[:-1])
+        for nodo in ast.walk(_arbol(fichero)):
+            if not isinstance(nodo, ast.ImportFrom) or nodo.level == 0:
+                continue
+            base = actual[: len(actual) - (nodo.level - 1)]
+            destino = ".".join(base + ([nodo.module] if nodo.module else []))
+            try:
+                modulo = importlib.import_module(destino)
+            except ImportError as error:
+                fallos.append(f"{fichero.relative_to(raiz)}:{nodo.lineno}: no se importa {destino} ({error})")
+                continue
+            for alias in nodo.names:
+                if not hasattr(modulo, alias.name):
+                    try:
+                        importlib.import_module(f"{destino}.{alias.name}")
+                    except ImportError:
+                        fallos.append(
+                            f"{fichero.relative_to(raiz)}:{nodo.lineno}: {destino} no tiene {alias.name}"
+                        )
+    return fallos
+
+
+def test_todos_los_imports_relativos_resuelven():
+    assert imports_que_no_resuelven(RAIZ) == []
+
+
+def test_detecta_un_import_perezoso_roto(tmp_path, monkeypatch):
+    raiz = tmp_path / "paquete_roto"
+    (raiz / "pasarela").mkdir(parents=True)
+    (raiz / "__init__.py").write_text("", encoding="utf-8")
+    (raiz / "pasarela" / "__init__.py").write_text("", encoding="utf-8")
+    (raiz / "pasarela" / "w.py").write_text(
+        "def main():\n    from .gateway import Gateway\n    from . import nada\n", encoding="utf-8"
+    )
+    monkeypatch.syspath_prepend(str(tmp_path))
+    fallos = imports_que_no_resuelven(raiz)
+    assert any("no se importa paquete_roto.pasarela.gateway" in f for f in fallos), fallos
+    assert any("no tiene nada" in f for f in fallos), fallos
