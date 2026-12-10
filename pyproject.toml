@@ -27,7 +27,7 @@ dev = ["pytest>=8", "ruff>=0.5"]
 
 [project.scripts]
 plc-gateway = "plc_gateway.__main__:main"
-plc-sim = "plc_gateway.simulator:main"
+plc-sim = "plc_gateway.simulador.s7:main"
 
 [project.urls]
 Homepage = "https://andersein.com"
