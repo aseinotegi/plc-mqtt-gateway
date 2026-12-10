@@ -9,10 +9,10 @@ import sys
 import threading
 
 from . import __version__
-from .config import ConfigError, load_config
-from .gateway import Gateway
+from .configuracion import ConfigError, load_config
+from .pasarela import Gateway
 from .plc import PlcReader
-from .publisher import MqttPublisher
+from .publicacion import MqttPublisher
 
 
 def main(argv: list[str] | None = None) -> int:

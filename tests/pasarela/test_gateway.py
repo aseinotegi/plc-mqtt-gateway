@@ -1,7 +1,7 @@
 import pytest
 
-from plc_gateway.config import parse_config
-from plc_gateway.gateway import Gateway
+from plc_gateway.configuracion.config import parse_config
+from plc_gateway.pasarela.gateway import Gateway
 
 
 class FakeReader:

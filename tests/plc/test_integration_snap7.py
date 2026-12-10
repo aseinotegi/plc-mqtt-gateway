@@ -7,11 +7,11 @@ import pytest
 import snap7
 from snap7.type import SrvArea
 
-from plc_gateway.config import load_config
-from plc_gateway.plc import PlcReader
-from plc_gateway.simulator import SimulatedLine
+from plc_gateway.configuracion.config import load_config
+from plc_gateway.plc.s7 import PlcReader
+from plc_gateway.simulador.s7 import SimulatedLine
 
-from .test_config import EXAMPLE
+from ..configuracion.test_config import EXAMPLE
 
 
 def free_port() -> int:

@@ -7,8 +7,8 @@ from collections.abc import Callable
 
 import snap7
 
-from .config import PlcConfig
-from .tags import ReadBlock, Tag, Value, plan_reads
+from ..configuracion import PlcConfig
+from ..etiquetas import ReadBlock, Tag, Value, plan_reads
 
 log = logging.getLogger(__name__)
 
